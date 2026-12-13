@@ -1,22 +1,28 @@
-// Copyright 2023 ShenMian
+// Copyright 2023-2026 ShenMian
 // License(Apache-2.0)
 
-#pragma once
-
-#include <SQLiteCpp/Database.h>
+module;
 
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
+#include <chrono>
+#include <filesystem>
 #include <iostream>
 #include <optional>
+#include <stdexcept>
+#include <string>
 #include <thread>
+#include <unordered_map>
+#include <vector>
 
-#include "SFML/System/Vector2.hpp"
-#include "database.hpp"
-#include "level.hpp"
-#include "material.hpp"
+export module sokoban;
 
-class Sokoban {
+import database;
+import level;
+import material;
+import tile;
+
+export class Sokoban {
   public:
     Sokoban() :
         level_(""),
@@ -525,7 +531,7 @@ class Sokoban {
     std::chrono::milliseconds move_interval_ = std::chrono::milliseconds(100);
 
     sf::Vector2i selected_crate_ = {-1, -1};
-    std::unordered_map<sf::Vector2i, sf::Vector2i> came_from_;
+    std::unordered_map<sf::Vector2i, sf::Vector2i, Vector2Hash> came_from_;
 
     Database database_;
 };

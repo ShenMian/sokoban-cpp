@@ -1,7 +1,7 @@
-// Copyright 2023 ShenMian
+// Copyright 2023-2026 ShenMian
 // License(Apache-2.0)
 
-#pragma once
+module;
 
 #include <SFML/Graphics.hpp>
 #include <algorithm>
@@ -19,12 +19,14 @@
 #include <unordered_set>
 #include <vector>
 
-#include "crc32.hpp"
-#include "material.hpp"
-#include "tile.hpp"
+export module level;
 
-template<class T>
-struct std::hash<sf::Vector2<T>> {
+import crc32;
+import material;
+import tile;
+
+export struct Vector2Hash {
+    template<class T>
     auto operator()(const sf::Vector2<T>& v) const -> std::size_t {
         std::size_t tmp0 = std::hash<T>()(v.x);
         const std::size_t tmp1 = std::hash<T>()(v.y);
@@ -33,7 +35,7 @@ struct std::hash<sf::Vector2<T>> {
     }
 };
 
-inline auto direction_to_movement(const sf::Vector2i& dir) -> char {
+export inline auto direction_to_movement(const sf::Vector2i& dir) -> char {
     if (dir == sf::Vector2i(0, -1)) {
         return 'u';
     }
@@ -49,7 +51,7 @@ inline auto direction_to_movement(const sf::Vector2i& dir) -> char {
     throw std::invalid_argument("invalid direction");
 }
 
-inline auto movement_to_direction(char move) -> sf::Vector2i {
+export inline auto movement_to_direction(char move) -> sf::Vector2i {
     switch (std::tolower(move)) {
         case 'u':
             return {0, -1};
@@ -68,7 +70,7 @@ inline auto movement_to_direction(char move) -> sf::Vector2i {
     }
 }
 
-inline auto rotate_direction(sf::Vector2i dir, int rotation) -> sf::Vector2i {
+export inline auto rotate_direction(sf::Vector2i dir, int rotation) -> sf::Vector2i {
     if (rotation > 0) {
         for (int i = 0; i < rotation; i++)
             dir = {-dir.y, dir.x};
@@ -80,7 +82,7 @@ inline auto rotate_direction(sf::Vector2i dir, int rotation) -> sf::Vector2i {
     return dir;
 }
 
-inline auto rotate_movement(char move, int rotation) -> char {
+export inline auto rotate_movement(char move, int rotation) -> char {
     if (std::islower(move)) {
         return direction_to_movement(
             rotate_direction(movement_to_direction(move), rotation)
@@ -92,7 +94,7 @@ inline auto rotate_movement(char move, int rotation) -> char {
     }
 }
 
-class Level {
+export class Level {
   public:
     /**
 	 * @brief 构造函数.
@@ -377,7 +379,7 @@ class Level {
         size_ = transpose(size());
         player_position_ = transpose(player_position_);
         {
-            std::unordered_set<sf::Vector2i> temp;
+            std::unordered_set<sf::Vector2i, Vector2Hash> temp;
             std::transform(
                 crate_positions_.cbegin(),
                 crate_positions_.cend(),
@@ -387,7 +389,7 @@ class Level {
             crate_positions_ = temp;
         }
         {
-            std::unordered_set<sf::Vector2i> temp;
+            std::unordered_set<sf::Vector2i, Vector2Hash> temp;
             std::transform(
                 target_positions_.cbegin(),
                 target_positions_.cend(),
@@ -423,7 +425,7 @@ class Level {
 
         player_position_ = flip(player_position_);
         {
-            std::unordered_set<sf::Vector2i> temp;
+            std::unordered_set<sf::Vector2i, Vector2Hash> temp;
             std::transform(
                 crate_positions_.cbegin(),
                 crate_positions_.cend(),
@@ -433,7 +435,7 @@ class Level {
             crate_positions_ = temp;
         }
         {
-            std::unordered_set<sf::Vector2i> temp;
+            std::unordered_set<sf::Vector2i, Vector2Hash> temp;
             std::transform(
                 target_positions_.cbegin(),
                 target_positions_.cend(),
@@ -486,8 +488,8 @@ class Level {
         };
 
         std::priority_queue<Node, std::vector<Node>, std::greater<>> queue;
-        std::unordered_map<sf::Vector2i, sf::Vector2i> came_from;
-        std::unordered_map<sf::Vector2i, int> cost;
+        std::unordered_map<sf::Vector2i, sf::Vector2i, Vector2Hash> came_from;
+        std::unordered_map<sf::Vector2i, int, Vector2Hash> cost;
 
         queue.push({start, 0});
         cost[start] = 0;
@@ -724,7 +726,7 @@ class Level {
         std::vector<Node> visited;
 
         // FIXME: 不能走回头路, 有回头路会死循环
-        std::unordered_map<sf::Vector2i, sf::Vector2i> came_from;
+        std::unordered_map<sf::Vector2i, sf::Vector2i, Vector2Hash> came_from;
         calc_crate_movable(crate_pos, player_position_, came_from);
         return came_from;
     }
@@ -732,7 +734,7 @@ class Level {
     void calc_crate_movable(
         const sf::Vector2i& crate_pos,
         const sf::Vector2i& player_pos,
-        std::unordered_map<sf::Vector2i, sf::Vector2i>& came_from
+        std::unordered_map<sf::Vector2i, sf::Vector2i, Vector2Hash>& came_from
     ) {
         clear(Tile::PlayerMovable);
         fill(player_pos, Tile::PlayerMovable, Tile::Crate | Tile::Wall);
@@ -1100,8 +1102,8 @@ class Level {
 
     sf::Vector2i player_direction_ = {0, 1};
     sf::Vector2i player_position_;
-    std::unordered_set<sf::Vector2i> crate_positions_;
-    std::unordered_set<sf::Vector2i> target_positions_;
+    std::unordered_set<sf::Vector2i, Vector2Hash> crate_positions_;
+    std::unordered_set<sf::Vector2i, Vector2Hash> target_positions_;
 
     std::vector<std::string> movements_;
 

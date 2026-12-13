@@ -1,11 +1,13 @@
-// Copyright 2023 ShenMian
+// Copyright 2023-2026 ShenMian
 // License(Apache-2.0)
 
-#pragma once
+module;
 
 #include <cstdint>
 
-enum Tile : uint8_t {
+export module tile;
+
+export enum Tile : std::uint8_t {
     Floor = 1 << 0,
     Wall = 1 << 1,
     Crate = 1 << 2,

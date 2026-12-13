@@ -1,9 +1,12 @@
-﻿// Copyright 2023 ShenMian
+﻿// Copyright 2023-2026 ShenMian
 // License(Apache-2.0)
 
 #include <filesystem>
+#include <iostream>
+#include <stdexcept>
+#include <string>
 
-#include "sokoban.hpp"
+import sokoban;
 
 auto main(int argc, char* argv[]) -> int {
     std::filesystem::current_path(std::filesystem::path(argv[0]).parent_path());

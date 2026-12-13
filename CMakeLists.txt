@@ -20,9 +20,20 @@ FetchContent_Declare(SQLiteCpp
 FetchContent_MakeAvailable(SQLiteCpp)
 
 add_executable(${PROJECT_NAME})
-target_sources(${PROJECT_NAME} PRIVATE src/main.cpp)
+target_sources(${PROJECT_NAME}
+  PRIVATE
+    src/main.cpp
+  PRIVATE FILE_SET CXX_MODULES
+  FILES
+    src/crc32.cppm
+    src/database.cppm
+    src/level.cppm
+    src/material.cppm
+    src/sokoban.cppm
+    src/tile.cppm
+)
 target_link_libraries(${PROJECT_NAME} PRIVATE SFML::Graphics SFML::Audio SQLiteCpp)
-target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_20)
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)
 
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/assets/level/
     DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/assets/level/)

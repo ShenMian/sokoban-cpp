@@ -1,16 +1,18 @@
-// Copyright 2023 ShenMian
+// Copyright 2023-2026 ShenMian
 // License(Apache-2.0)
 
-#pragma once
+module;
 
 #include <SFML/Graphics.hpp>
 #include <filesystem>
+#include <stdexcept>
 #include <unordered_map>
 
-#include "SFML/Graphics/Rect.hpp"
-#include "tile.hpp"
+export module material;
 
-struct Material {
+import tile;
+
+export struct Material {
     Material(const std::filesystem::path& path) {
         load_from_file(path);
     }

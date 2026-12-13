@@ -1,17 +1,21 @@
-// Copyright 2023 ShenMian
+// Copyright 2023-2026 ShenMian
 // License(Apache-2.0)
 
-#pragma once
+module;
 
+#include <SFML/Graphics.hpp>
 #include <SQLiteCpp/Database.h>
-
 #include <cassert>
 #include <filesystem>
 #include <optional>
+#include <string>
+#include <vector>
 
-#include "level.hpp"
+export module database;
 
-class Database {
+import level;
+
+export class Database {
   public:
     Database(const std::filesystem::path& path) :
         database_(path, SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE) {
