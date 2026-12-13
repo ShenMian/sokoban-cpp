@@ -1,13 +1,9 @@
 // Copyright 2023-2026 ShenMian
 // License(Apache-2.0)
 
-module;
-
-#include <array>
-#include <cstddef>
-#include <cstdint>
-
 export module crc32;
+
+import std;
 
 export constexpr auto generate_table() -> std::array<std::uint32_t, 256> {
     std::array<std::uint32_t, 256> table;

@@ -4,11 +4,10 @@
 module;
 
 #include <SFML/Graphics.hpp>
-#include <filesystem>
-#include <stdexcept>
-#include <unordered_map>
 
 export module material;
+
+import std;
 
 import tile;
 

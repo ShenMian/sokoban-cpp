@@ -1,11 +1,9 @@
 // Copyright 2023-2026 ShenMian
 // License(Apache-2.0)
 
-module;
-
-#include <cstdint>
-
 export module tile;
+
+import std;
 
 export enum Tile : std::uint8_t {
     Floor = 1 << 0,

@@ -4,22 +4,10 @@
 module;
 
 #include <SFML/Graphics.hpp>
-#include <algorithm>
-#include <cassert>
-#include <cctype>
-#include <cmath>
-#include <filesystem>
-#include <fstream>
-#include <numeric>
-#include <queue>
-#include <stdexcept>
-#include <string>
-#include <thread>
-#include <unordered_map>
-#include <unordered_set>
-#include <vector>
 
 export module level;
+
+import std;
 
 import crc32;
 import material;

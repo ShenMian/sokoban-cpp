@@ -5,17 +5,10 @@ module;
 
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
-#include <chrono>
-#include <filesystem>
-#include <iostream>
-#include <optional>
-#include <stdexcept>
-#include <string>
-#include <thread>
-#include <unordered_map>
-#include <vector>
 
 export module sokoban;
+
+import std;
 
 import database;
 import level;
