@@ -32,10 +32,15 @@ A simple sokoban, using [SFML] framework.
 
 ## Assets
 
-- Image from [Kenney].
-- Sound effect/music from [sinneschlösen]/[Pixabay].
+| Name            | Author          | License           |
+| --------------- | --------------- | ----------------- |
+| [Sokoban]       | [Kenney]        | [CC0]             |
+| [Sound Effects] | [sinneschlösen] | [Pixabay License] |
 
 [SFML]: https://github.com/SFML/SFML
-[Kenney]: https://www.kenney.nl/assets/sokoban
+[Sokoban]: https://www.kenney.nl/assets/sokoban
+[Sound Effects]: https://pixabay.com/sound-effects/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=6297
+[Kenney]: https://kenney.nl/
 [sinneschlösen]: https://pixabay.com/users/sinneschlösen-1888724/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=117362
-[Pixabay]: https://pixabay.com/sound-effects/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=6297
+[CC0]: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+[Pixabay License]: https://pixabay.com/service/license/
