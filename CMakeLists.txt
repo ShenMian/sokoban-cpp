@@ -1,7 +1,7 @@
 # Copyright 2023 ShenMian
 # License(Apache-2.0)
 
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.28)
 
 project(sokoban CXX)
 
@@ -10,13 +10,13 @@ set(BUILD_SHARED_LIBS FALSE)
 include(FetchContent)
 FetchContent_Declare(SFML
     GIT_REPOSITORY https://github.com/SFML/SFML.git
-    GIT_TAG 3.0.0)
+    GIT_TAG 3.1.0)
 FetchContent_MakeAvailable(SFML)
 
 include(FetchContent)
 FetchContent_Declare(SQLiteCpp
     GIT_REPOSITORY https://github.com/SRombauts/SQLiteCpp.git
-    GIT_TAG 3.3.2)
+    GIT_TAG 3.4.0)
 FetchContent_MakeAvailable(SQLiteCpp)
 
 add_executable(${PROJECT_NAME})

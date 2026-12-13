@@ -156,7 +156,7 @@ class Sokoban {
     }
 
     std::optional<Level> import_level_from_clipboard() {
-        const std::string clipboard = sf::Clipboard::getString();
+        const std::string clipboard = sf::Clipboard::getString().toAnsiString();
         if (!clipboard.empty()) {
             try {
                 Level level(clipboard);
