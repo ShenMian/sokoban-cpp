@@ -19,18 +19,16 @@ A simple sokoban, using [SFML] framework.
 
 ## Keymap
 
-| Key                        | Action                            |
-| -------------------------- | --------------------------------- |
-| `W`/`A`/`S`/`D`            | Move the character                |
-| `Up`/`Down`/`Left`/`Right` | Move the character                |
-| `H`/`J`/`K`/`L`            | Move the character                |
-| `Esc`                      | Reload current level              |
-| `BackSpace`                | Single step undo                  |
-| `R`                        | Rotate map clockwise              |
-| `-`/`=`                    | Switch to the previous/next level |
-| `P`                        | Replay solution                   |
-| `Ctrl` + `I`               | Switch instant move               |
-| `Ctrl` + `V`               | Import level from clipboard       |
+| Key                                                                                                                                                                            | Action                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- |
+| <kbd>W</kbd>/<kbd>A</kbd>/<kbd>S</kbd>/<kbd>D</kbd><br/><kbd>Up</kbd>/<kbd>Down</kbd>/<kbd>Left</kbd>/<kbd>Right</kbd><br/><kbd>H</kbd>/<kbd>J</kbd>/<kbd>K</kbd>/<kbd>L</kbd> | Move the character                |
+| <kbd>Esc</kbd>                                                                                                                                                                 | Reload current level              |
+| <kbd>BackSpace</kbd>                                                                                                                                                           | Single step undo                  |
+| <kbd>R</kbd>                                                                                                                                                                   | Rotate map clockwise              |
+| <kbd>-</kbd>/<kbd>=</kbd>                                                                                                                                                      | Switch to the previous/next level |
+| <kbd>P</kbd>                                                                                                                                                                   | Replay solution                   |
+| <kbd>Ctrl</kbd> + <kbd>I</kbd>                                                                                                                                                 | Switch instant move               |
+| <kbd>Ctrl</kbd> + <kbd>V</kbd>                                                                                                                                                 | Import level from clipboard       |
 
 ## Assets
 
